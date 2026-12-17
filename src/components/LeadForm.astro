@@ -55,15 +55,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         <h3 class="font-extrabold text-lg text-text-dark">Hoe kunnen wij u helpen?</h3>
         <p class="text-sm text-gray-500 mb-4">Kies een optie om verder te gaan.</p>
         <div class="space-y-2.5">
-          <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="w-full flex items-center gap-4 p-4 border-2 border-red-500 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-red-500/20 transition-all text-left group hover:bg-red-50">
-            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-red-100 text-red-600 group-hover:bg-red-200 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
-            <span class="flex-1 min-w-0">
-              <span class="block font-extrabold text-sm text-red-700">Spoed of korte planning? Bel direct</span>
-              <span class="block text-red-600/80 text-xs">Bij dringende sloop-, stuc- of timmerklussen</span>
-            </span>
-            <Icon name="arrowRight" class="w-4 h-4 text-red-400 group-hover:translate-x-0.5 transition-all" />
-          </button>
-
           <button type="button" data-goto="intake_start" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all text-left group hover:border-brand-primary hover:bg-brand-tint">
             <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-brand-tint text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors"><Icon name="clipboard" class="w-5 h-5" /></span>
             <span class="flex-1 min-w-0">

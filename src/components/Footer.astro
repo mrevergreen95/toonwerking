@@ -11,10 +11,10 @@ const year = new Date().getFullYear();
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-3">
         <span class="bg-white rounded-xl inline-block" style="padding: 8px 12px;">
-          <span class="font-extrabold text-brand-dark text-lg whitespace-nowrap">ABC <span class="text-brand-primary">Loodgieter</span></span>
+          <span class="font-extrabold text-brand-dark text-lg whitespace-nowrap">Toon Werking <span class="text-brand-primary">Onderhoud</span></span>
         </span>
         <p class="text-sm text-gray-400 leading-relaxed mt-4">
-          Uw loodgieter in {company.city} en heel Parkstad. 24/7 spoedservice voor lekkages, verstoppingen, cv-onderhoud en complete badkamerinstallaties. Vakwerk met garantie.
+          Uw partner voor sloopwerk, stucwerk, timmerwerk en volledige woningrenovatie in {company.city} en omstreken. Bezemschoon opgeleverd, puin direct afgevoerd en één vakteam van sloop tot afwerking.
         </p>
         <div class="mt-5 space-y-2.5 text-sm">
           <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors font-semibold">
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
           </a>
           <p class="flex items-start gap-2.5 text-gray-300">
             <Icon name="mapPin" class="w-4 h-4 text-brand-primary mt-0.5 shrink-0" />
-            <span>{company.address}<br />{company.postalCode} {company.city}</span>
+            <span>{company.address}{company.postalCode ? <><br />{company.postalCode} {company.city}</> : null}</span>
           </p>
         </div>
       </div>
@@ -67,9 +67,9 @@ const year = new Date().getFullYear();
         <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 mb-4">
           <p class="flex items-center gap-2 text-sm font-bold text-white">
             <Icon name="clock" class="w-4 h-4 text-brand-primary" />
-            24/7 bereikbaar
+            Ma–Vr 07:30 – 18:00
           </p>
-          <p class="text-xs text-gray-400 mt-1 leading-snug">Ook 's nachts, weekends en feestdagen — spoed doorgaans binnen een uur ter plaatse.</p>
+          <p class="text-xs text-gray-400 mt-1 leading-snug">Zaterdag op afspraak. Voor spoed en dringende klussen buiten openingstijden: bel of WhatsApp ons direct.</p>
         </div>
         <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-white">Pagina's</h3>
         <ul class="space-y-2">

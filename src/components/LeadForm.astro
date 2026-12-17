@@ -13,22 +13,22 @@ const vraag1: Record<string, { tekst: string; opties: { label: string; icon: str
   default: {
     tekst: 'Wat is de situatie?',
     opties: [
-      { label: 'Acuut probleem / schade', icon: 'alert' },
-      { label: 'Probleem dat verergert', icon: 'clock' },
-      { label: 'Renovatie of verbouwing', icon: 'home' },
-      { label: 'Oriënterend advies', icon: 'clipboard' },
+      { label: 'Ik wil gaan verbouwen of slopen', icon: 'construction' },
+      { label: 'Ik zoek alleen stuc- of timmerwerk', icon: 'trowel' },
+      { label: 'Renovatie of opfrissing van de woning', icon: 'home' },
+      { label: 'Oriënterend advies / offerte aanvragen', icon: 'clipboard' },
     ],
   },
 };
 
 const vraag2: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
   default: {
-    tekst: 'Om wat voor woning gaat het?',
+    tekst: 'Om wat voor pand gaat het?',
     opties: [
-      { label: 'Eigen huis', icon: 'home' },
+      { label: 'Eigen woning', icon: 'home' },
       { label: 'Huurwoning', icon: 'user' },
-      { label: 'Bedrijf / commerciël', icon: 'construction' },
-      { label: 'Verenigingsgebouw / VvE', icon: 'list' },
+      { label: 'Bedrijf / commercieel pand', icon: 'construction' },
+      { label: 'Verhuurder / VvE', icon: 'list' },
     ],
   },
 };
@@ -58,8 +58,8 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="w-full flex items-center gap-4 p-4 border-2 border-red-500 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-red-500/20 transition-all text-left group hover:bg-red-50">
             <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-red-100 text-red-600 group-hover:bg-red-200 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
             <span class="flex-1 min-w-0">
-              <span class="block font-extrabold text-sm text-red-700">24/7 spoed? Bel direct</span>
-              <span class="block text-red-600/80 text-xs">Bij lekkage, gaslucht of acute storing</span>
+              <span class="block font-extrabold text-sm text-red-700">Spoed of korte planning? Bel direct</span>
+              <span class="block text-red-600/80 text-xs">Bij dringende sloop-, stuc- of timmerklussen</span>
             </span>
             <Icon name="arrowRight" class="w-4 h-4 text-red-400 group-hover:translate-x-0.5 transition-all" />
           </button>
@@ -161,7 +161,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       </div>
 
       <div data-step="vraag2" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>Om wat voor woning gaat het?</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>Om wat voor pand gaat het?</h3>
         <div class="space-y-2.5" data-vraag2-opties>
           {vraag2.default.opties.map((o) => (
             <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
@@ -175,21 +175,21 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
 
       {/* Stap 4: urgentie */}
       <div data-step="vraag3" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4">Wanneer wilt u geholpen worden?</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-4">Wanneer wilt u starten?</h3>
         <div class="space-y-2.5">
-          <button type="button" data-choice="Met spoed (vandaag)" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+          <button type="button" data-choice="Zo snel mogelijk" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
             <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="bolt" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Met spoed (vandaag)</span>
+            <span class="text-sm font-bold text-text-dark flex-1">Zo snel mogelijk</span>
             <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
           </button>
-          <button type="button" data-choice="Binnen 24-48 uur" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+          <button type="button" data-choice="Binnen 2 weken" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
             <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Icon name="clock" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Binnen 24-48 uur</span>
+            <span class="text-sm font-bold text-text-dark flex-1">Binnen 2 weken</span>
             <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
           </button>
-          <button type="button" data-choice="Binnenkort" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+          <button type="button" data-choice="Binnen een paar maanden" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
             <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="calendar" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Binnenkort</span>
+            <span class="text-sm font-bold text-text-dark flex-1">Binnen een paar maanden</span>
             <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
           </button>
           <button type="button" data-choice="Geen haast / Oriënterend" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
@@ -202,7 +202,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
 
       {/* Stap 5: contact */}
       <div data-step="contact" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar mogen wij de offerte heen sturen?</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar mogen wij de offerte naartoe sturen?</h3>
         <p class="text-sm text-gray-500 mb-4">Wij nemen zo snel mogelijk contact met u op.</p>
 
         <div class="flex items-center gap-2 mb-2.5">
@@ -262,7 +262,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
               </div>
               <div class="lf-field">
                 <textarea placeholder=" " class="lf-input" name="omschrijving" rows="3"></textarea>
-                <label class="lf-label">Korte omschrijving van de situatie (optioneel)</label>
+                <label class="lf-label">Korte omschrijving van de klus (optioneel)</label>
               </div>
               <label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all">
                 <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-4.5 h-4.5 w-5 h-5" /></span>
@@ -658,7 +658,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         }));
       q('[data-step="vraag3"]')?.querySelectorAll('[data-choice]').forEach((b) =>
         b.addEventListener('click', () => {
-          state.vraag3_tekst = 'Wanneer wilt u geholpen worden?';
+          state.vraag3_tekst = 'Wanneer wilt u starten?';
           state.vraag3_antwoord = (b as HTMLElement).dataset.choice!;
           show('contact');
         }));
